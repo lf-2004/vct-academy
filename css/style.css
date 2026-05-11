@@ -390,10 +390,52 @@ ul, ol {
 /* ==================== Hero ==================== */
 .hero {
   position: relative;
-  padding: 120px 0 80px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
   border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+/* 背景网格 */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* VCT风格斜角装饰 */
+.hero__accent-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero__accent-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229,57,53,0.12), transparent);
+  transform: rotate(-12deg);
+  transform-origin: left center;
+}
+.hero__accent-line:nth-child(1) { width: 35%; top: 12%; left: -3%; }
+.hero__accent-line:nth-child(2) { width: 25%; top: 78%; left: 65%; }
+.hero__accent-line:nth-child(3) { width: 20%; top: 50%; left: 75%; }
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+  padding: 80px 0;
 }
 
 .hero__badge {
@@ -462,6 +504,17 @@ ul, ol {
 .hero__stat span {
   font-size: 0.8rem;
   color: var(--text-dim);
+}
+
+/* Hero 斜角顶部裁切 */
+.hero__angle-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent-red) 0%, var(--accent-red) 200px, transparent 200px);
+  z-index: 1;
 }
 
 /* ==================== Buttons ==================== */
@@ -1413,6 +1466,7 @@ ul, ol {
   display: none;
 }
 
+/* Toggle 按钮 — VCT风格 */
 .music-player__toggle {
   width: 48px;
   height: 48px;
@@ -1424,15 +1478,55 @@ ul, ol {
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: all var(--transition);
+  transition: all 0.3s ease;
   cursor: pointer;
+  user-select: none;
+}
+.music-player__toggle::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  pointer-events: none;
 }
 .music-player__toggle:hover {
   border-color: var(--border-dark);
   box-shadow: var(--shadow-lg);
 }
+
+/* 播放状态 — 无边界红色氛围灯 */
 .music-player--playing .music-player__toggle {
-  border-color: var(--accent);
+  border-color: transparent;
+  box-shadow: 0 0 0 0 transparent;
+}
+.music-player--playing .music-player__toggle::after {
+  border-color: rgba(229,57,53,0.15);
+  animation: musicAuraPulse 2.5s ease-in-out infinite;
+}
+.music-player--playing .music-player__toggle {
+  animation: musicGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes musicGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(229,57,53,0.2), 0 0 50px rgba(229,57,53,0.08), 0 0 80px rgba(229,57,53,0.03);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(229,57,53,0.35), 0 0 70px rgba(229,57,53,0.15), 0 0 110px rgba(229,57,53,0.06);
+  }
+}
+
+@keyframes musicAuraPulse {
+  0%, 100% {
+    border-color: rgba(229,57,53,0.1);
+    transform: scale(1);
+  }
+  50% {
+    border-color: rgba(229,57,53,0.25);
+    transform: scale(1.04);
+  }
 }
 
 .music-player__toggle-inner {
@@ -1440,43 +1534,84 @@ ul, ol {
   align-items: center;
   justify-content: center;
   color: var(--text-primary);
+  transition: color 0.3s ease;
+  position: relative;
+  z-index: 1;
 }
 .music-player--playing .music-player__toggle-inner {
-  color: var(--accent);
+  color: var(--accent-red);
 }
 
-.music-player__toggle-close {
-  display: none;
+/* Toggle 旁浮动标签 */
+.music-player__label {
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.music-player__toggle:hover .music-player__label,
+.music-player--playing .music-player__label {
+  opacity: 1;
+  color: var(--accent-red);
 }
 
+/* 面板 — 与皮肤融合的暗色主题 */
 .music-player__panel {
   display: none;
   position: absolute;
-  bottom: 60px;
-  right: 0;
+  bottom: 58px;
+  right: -106px;
   width: 260px;
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  background: #0b1018;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) inset;
   overflow: hidden;
+}
+
+/* 连接三角 — 指向下方小图标 */
+.music-player__connector {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 7px;
+  background: #0b1018;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 10;
+  pointer-events: none;
 }
 .music-player--open .music-player__panel {
   display: block;
+  animation: panelIn 0.25s ease-out;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .music-player__skin {
   position: relative;
   width: 100%;
   height: 150px;
-  background: #0b1018;
+  background: linear-gradient(180deg, #0f1520 0%, #0b1018 100%);
   overflow: hidden;
 }
 .music-player__skin-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .music-player__equalizer {
@@ -1489,11 +1624,12 @@ ul, ol {
   justify-content: center;
   gap: 3px;
   padding: 0 16px 12px;
+  background: linear-gradient(transparent, rgba(11,16,24,0.8));
 }
 .music-player__eq-bar {
   width: 4px;
   border-radius: 2px;
-  background: rgba(255,255,255,0.7);
+  background: rgba(229,57,53,0.6);
   animation: eqAnim 0.9s ease-in-out infinite;
 }
 .music-player__eq-bar:nth-child(1) { height: 16px; animation-delay: 0s; }
@@ -1516,34 +1652,37 @@ ul, ol {
 
 .music-player__info {
   padding: 14px 16px 8px;
+  background: #0b1018;
 }
 .music-player__track {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: rgba(255,255,255,0.9);
 }
 .music-player__artist {
   font-size: 0.75rem;
-  color: var(--text-dim);
+  color: rgba(255,255,255,0.45);
   margin-top: 2px;
 }
 
 .music-player__progress-wrap {
   padding: 0 16px 12px;
+  background: #0b1018;
 }
 .music-player__progress {
   width: 100%;
   height: 3px;
   border-radius: 2px;
-  background: var(--border);
+  background: rgba(255,255,255,0.1);
   cursor: pointer;
 }
 .music-player__progress-fill {
   height: 100%;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--accent-red);
   width: 0%;
   transition: width 0.3s linear;
+  box-shadow: 0 0 6px rgba(229,57,53,0.4);
 }
 
 .music-player__controls {
@@ -1551,41 +1690,49 @@ ul, ol {
   align-items: center;
   justify-content: center;
   gap: 20px;
-  padding: 4px 16px 12px;
+  padding: 4px 16px 14px;
+  background: #0b1018;
 }
 
 .music-player__play {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-red);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: var(--transition);
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
 }
 .music-player__play:hover {
-  background: #333;
+  background: #c62828;
+  box-shadow: 0 0 16px rgba(229,57,53,0.3);
 }
 
 .music-player__ctrl-btn {
-  color: var(--text-dim);
+  color: rgba(255,255,255,0.4);
   padding: 4px;
-  transition: var(--transition);
+  transition: all 0.2s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 .music-player__ctrl-btn:hover {
-  color: var(--text-primary);
+  color: rgba(255,255,255,0.8);
 }
 
 .music-player__footer {
   padding: 8px 16px;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid rgba(255,255,255,0.06);
   text-align: center;
+  background: #0b1018;
 }
 .music-player__footer-text {
   font-size: 0.7rem;
-  color: var(--text-dim);
+  color: rgba(255,255,255,0.3);
   text-transform: uppercase;
   letter-spacing: 1px;
 }

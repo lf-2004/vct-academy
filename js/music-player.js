@@ -24,6 +24,7 @@
   var progressFill = document.getElementById('musicProgressFill');
   var trackTitle = document.getElementById('musicTrack');
   var trackArtist = document.getElementById('musicArtist');
+  var musicLabel = document.getElementById('musicLabel');
 
   /* ==================== 状态 ==================== */
   var isPlaying = false;
@@ -69,6 +70,7 @@
     blIframe.src = buildUrl(false, false, 0);
     trackTitle.textContent = TRACK.name;
     trackArtist.textContent = TRACK.artist;
+    if (musicLabel) musicLabel.textContent = TRACK.name;
     progressFill.style.width = '0%';
     simPausedAt = 0;
   }
@@ -158,19 +160,69 @@
   }
 
   /* ==================== 面板管理 ==================== */
+  var panelEl = document.getElementById('musicPanel');
+
+  function positionPanel() {
+    var rootRect = playerRoot.getBoundingClientRect();
+    var panelW = 260;
+    var panelH = 360; // 面板预估高度
+    var btnSize = 48;
+    var gap = 10;
+
+    // 水平：面板居中于按钮上方
+    var btnCenterX = rootRect.left + btnSize / 2;
+    var panelLeft = btnCenterX - panelW / 2;
+
+    // 边界检测
+    if (panelLeft < 12) panelLeft = 12;
+    if (panelLeft + panelW > window.innerWidth - 12) panelLeft = window.innerWidth - panelW - 12;
+
+    // 垂直：面板在按钮上方
+    var panelBottom = window.innerHeight - rootRect.top + gap;
+    var panelTop = rootRect.top - panelH - gap;
+
+    // 如果上方空间不够，放到下方
+    if (panelTop < 12) {
+      panelTop = rootRect.bottom + gap;
+    }
+
+    // 应用位置（相对容器定位）
+    var deltaLeft = panelLeft - rootRect.left;
+    panelEl.style.position = 'fixed';
+    panelEl.style.bottom = 'auto';
+    panelEl.style.top = panelTop + 'px';
+    panelEl.style.left = panelLeft + 'px';
+  }
+
   function openPanel() {
     isPanelOpen = true;
+    positionPanel();
     playerRoot.classList.add('music-player--open');
   }
 
   function closePanel() {
     isPanelOpen = false;
     playerRoot.classList.remove('music-player--open');
+    // 恢复默认定位
+    panelEl.style.position = '';
+    panelEl.style.top = '';
+    panelEl.style.left = '';
+    panelEl.style.bottom = '';
   }
 
   function togglePanel() {
     if (isPanelOpen) { closePanel(); } else { openPanel(); }
   }
+
+  // 窗口大小变化时重新定位面板
+  window.addEventListener('resize', function () {
+    if (isPanelOpen) positionPanel();
+  });
+
+  // 滚动时重新定位
+  window.addEventListener('scroll', function () {
+    if (isPanelOpen) positionPanel();
+  }, { passive: true });
 
   /* ==================== UI ==================== */
   function updatePlayIcon() {
@@ -241,6 +293,7 @@
     isDragging = false;
     playerRoot.classList.remove('music-player--dragging');
     if (hasMoved && playerRoot.classList.contains('music-player--custom')) savePosition();
+    if (isPanelOpen) positionPanel();
   }
 
   toggleBtn.addEventListener('mousedown', onDragStart);
@@ -261,10 +314,31 @@
   }
 
   /* ==================== 事件绑定 ==================== */
+  var clickTimer = null;
+
   toggleBtn.addEventListener('click', function (e) {
     if (hasMoved) { hasMoved = false; return; }
     e.stopPropagation();
-    togglePanel();
+    // 延迟执行，等待判断是否为双击
+    if (clickTimer) {
+      clearTimeout(clickTimer);
+      clickTimer = null;
+      return;
+    }
+    clickTimer = setTimeout(function () {
+      clickTimer = null;
+      togglePanel();
+    }, 280);
+  });
+
+  toggleBtn.addEventListener('dblclick', function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    if (clickTimer) {
+      clearTimeout(clickTimer);
+      clickTimer = null;
+    }
+    togglePlay();
   });
 
   if (closeBtn) {

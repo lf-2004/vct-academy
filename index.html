@@ -37,7 +37,13 @@
 
   <!-- ==================== 主视觉 ==================== -->
   <section class="hero" id="hero">
-<div class="container">
+    <div class="hero__angle-top"></div>
+    <div class="hero__accent-lines" aria-hidden="true">
+      <div class="hero__accent-line"></div>
+      <div class="hero__accent-line"></div>
+      <div class="hero__accent-line"></div>
+    </div>
+    <div class="container">
       <div class="hero__badge">
         <span class="hero__badge-dot"></span>
         完全免费 · 持续更新
@@ -139,6 +145,7 @@
   <!-- ==================== 音乐播放器 ==================== -->
   <div class="music-player" id="musicPlayer">
     <button class="music-player__toggle" id="musicToggle" aria-label="音乐播放器">
+      <span class="music-player__label" id="musicLabel">Die For You</span>
       <span class="music-player__toggle-inner">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/>
@@ -147,6 +154,7 @@
       </span>
     </button>
     <div class="music-player__panel" id="musicPanel">
+      <div class="music-player__connector"></div>
       <div class="music-player__skin">
         <img class="music-player__skin-img" src="assets/vct-champions-2021-skin.png" alt="VCT Champions 2021">
         <div class="music-player__equalizer" id="musicEqualizer">
