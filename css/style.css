@@ -1528,6 +1528,32 @@ ul, ol {
   }
 }
 
+@media (max-width: 480px) {
+  .hero__title { font-size: 1.5rem; }
+  .hero__desc { font-size: 0.85rem; }
+  .hero__stats { gap: 16px; }
+  .hero__stat strong { font-size: 1.2rem; }
+  .hero__stat span { font-size: 0.7rem; }
+  .hero__buttons { flex-direction: column; align-items: stretch; }
+  .scene-card { padding: 20px; }
+  .scene-card__title { font-size: 1rem; }
+  .scene-detail { padding: 24px 0 48px; }
+  .scene-detail__title { font-size: 1.3rem; }
+  .chapter { padding: 20px; }
+  .chapter__title { font-size: 1rem; }
+  .header { padding: 0 12px; }
+  .music-player__toggle { width: 40px; height: 40px; }
+}
+
+/* ==================== 加载占位 ==================== */
+.loading-placeholder {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  grid-column: 1 / -1;
+}
+
 /* ==================== 登录注册模态框 ==================== */
 .auth-modal {
   display: none;
