@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反馈建议 — VCT教学</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">
+        <span class="header__logo-icon">//</span>
+        VCT<span class="header__logo-accent">教学</span>
+      </a>
+      <nav class="header__nav">
+        <a href="/" class="header__nav-link">返回首页</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="feedback">
+    <div class="container">
+      <div class="feedback__grid">
+        <div class="feedback__info">
+          <h2>反馈建议</h2>
+          <p>你的每一条建议我都会认真阅读。无论是网站体验优化、新教学内容建议、还是 BUG 反馈，都欢迎提交。</p>
+          <div class="feedback__types">
+            <div class="feedback__type">
+              <div class="feedback__type-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <h4>内容建议</h4>
+                <p>想要哪个方面的新教学内容？</p>
+              </div>
+            </div>
+            <div class="feedback__type">
+              <div class="feedback__type-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <h4>功能需求</h4>
+                <p>希望增加什么功能？</p>
+              </div>
+            </div>
+            <div class="feedback__type">
+              <div class="feedback__type-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg>
+              </div>
+              <div>
+                <h4>BUG 反馈</h4>
+                <p>发现了什么问题？请详细描述</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback__form-wrap">
+          <h3 class="feedback__form-title">提交反馈</h3>
+          <div class="feedback__success" id="feedbackSuccess">感谢你的反馈！我会尽快查看处理。</div>
+          <div class="admin-form__group">
+            <label class="admin-form__label">反馈类型</label>
+            <select class="admin-form__input" id="fbType">
+              <option value="suggestion">内容建议</option>
+              <option value="feature">功能需求</option>
+              <option value="bug">BUG 反馈</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="admin-form__group">
+            <label class="admin-form__label">联系方式（选填）</label>
+            <input class="admin-form__input" type="text" id="fbContact" placeholder="QQ/微信/邮箱，方便我回复你">
+          </div>
+          <div class="admin-form__group">
+            <label class="admin-form__label">详细描述</label>
+            <textarea class="admin-form__textarea" id="fbContent" placeholder="请详细描述你的建议或问题..."></textarea>
+          </div>
+          <button class="btn btn--primary" id="fbSubmit" style="width:100%;justify-content:center;">提交反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/supabase-sdk.min.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>

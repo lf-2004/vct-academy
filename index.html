@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="无畏契约免费教学平台 — 12大核心模块 + 3大专题，资深高手无偿分享">
+  <title>无畏契约 | 免费教学平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#scenes" class="skip-link">跳转到主内容</a>
+
+  <!-- ==================== 导航 ==================== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">
+        <span class="header__logo-icon">//</span>
+        VCT<span class="header__logo-accent">教学</span>
+      </a>
+      <nav class="header__nav" id="headerNav">
+        <a href="#scenes" class="header__nav-link">全部场景</a>
+        <a href="#topics-section" class="header__nav-link">专题内容</a>
+        <a href="feedback.html" class="header__nav-link">反馈建议</a>
+      </nav>
+      <div class="search-bar" id="searchBar">
+        <svg class="search-bar__icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <label for="searchInput" class="sr-only">搜索教学知识点</label>
+        <input class="search-bar__input" id="searchInput" name="search" type="text" placeholder="搜索教学知识点..." autocomplete="off">
+        <div class="search-bar__results" id="searchResults"></div>
+      </div>
+      <div class="header__actions" id="headerActions">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主视觉 ==================== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        完全免费 · 持续更新
+      </div>
+      <h1 class="hero__title">
+        无畏契约<strong>教学平台</strong>
+      </h1>
+      <p class="hero__desc">
+        12大核心模块 + 3大专题内容，资深高分段玩家无偿分享。从外设到进阶，系统化提升你的竞技水平。
+      </p>
+      <div class="hero__cta">
+        <a href="#scenes" class="btn btn--primary btn--lg">开始学习</a>
+        <a href="feedback.html" class="btn btn--ghost btn--lg">反馈建议</a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><strong>15</strong><span>独立场景</span></div>
+        <div class="hero__stat"><strong>50+</strong><span>教学章节</span></div>
+        <div class="hero__stat"><strong>∞</strong><span>持续更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 教学场景 ==================== -->
+  <section class="scenes" id="scenes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__label">Teaching Modules</span>
+        <h2 class="section-header__title">教学场景</h2>
+        <p class="section-header__subtitle">12个核心教学模块，从基础到进阶，覆盖无畏契约所有关键维度</p>
+      </div>
+      <div class="scenes__grid" id="moduleGrid">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 专题内容 ==================== -->
+  <section class="scenes" id="topics-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__label">Topics</span>
+        <h2 class="section-header__title">专题内容</h2>
+        <p class="section-header__subtitle">3大深度专题，围绕核心痛点提供系统性教学内容</p>
+      </div>
+      <div class="scenes__grid" id="topicsGrid">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 场景详情页 ==================== -->
+  <section class="scene-detail" id="sceneDetail">
+    <div class="container">
+      <a href="#" class="scene-detail__back" id="sceneBack">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        返回首页
+      </a>
+      <div class="scene-detail__header">
+        <h1 class="scene-detail__title" id="sceneTitle"></h1>
+        <p class="scene-detail__desc" id="sceneDesc"></p>
+      </div>
+      <div id="sceneContent">
+        <!-- JS 动态渲染章节 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="footer__logo">VCT<span style="color:var(--accent-red);font-weight:400;">教学</span></span>
+          <p>无畏契约免费教学平台<br>用心分享，共同进步</p>
+        </div>
+        <div class="footer__col">
+          <h4>教学资源</h4>
+          <a href="#scenes">全部场景</a>
+          <a href="#topics-section">专题内容</a>
+          <a href="feedback.html">反馈建议</a>
+        </div>
+        <div class="footer__col">
+          <h4>关于平台</h4>
+          <a href="#">常见问题</a>
+          <a href="#">更新日志</a>
+        </div>
+        <div class="footer__col">
+          <h4>联系作者</h4>
+          <p>微信：unkpeople</p>
+          <p>QQ：2968976413</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 VCT教学 · 无畏契约免费教学平台 · 内容完全免费</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 音乐播放器 ==================== -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-player__toggle" id="musicToggle" aria-label="音乐播放器">
+      <span class="music-player__toggle-inner">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9 16V8l8 4-8 4z" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+    </button>
+    <div class="music-player__panel" id="musicPanel">
+      <div class="music-player__skin">
+        <img class="music-player__skin-img" src="assets/vct-champions-2021-skin.png" alt="VCT Champions 2021">
+        <div class="music-player__equalizer" id="musicEqualizer">
+          <span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span><span class="music-player__eq-bar"></span>
+        </div>
+      </div>
+      <div class="music-player__info">
+        <div class="music-player__track" id="musicTrack">Die For You</div>
+        <div class="music-player__artist" id="musicArtist">Grabbitz</div>
+      </div>
+      <div class="music-player__progress-wrap">
+        <div class="music-player__progress" id="musicProgressBar">
+          <div class="music-player__progress-fill" id="musicProgressFill"></div>
+        </div>
+      </div>
+      <div class="music-player__controls">
+        <button class="music-player__ctrl-btn" id="musicPrev" title="上一首">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="4" height="12" rx="1" fill="currentColor"/><path d="M6 12l14-8v16L6 12z" fill="currentColor"/></svg>
+        </button>
+        <button class="music-player__play" id="musicPlay" title="播放">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 4l16 8-16 8V4z" fill="currentColor"/></svg>
+        </button>
+        <button class="music-player__ctrl-btn" id="musicNext" title="下一首">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="18" y="6" width="4" height="12" rx="1" fill="currentColor"/><path d="M18 12L4 4v16l14-8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="music-player__footer">
+        <span class="music-player__footer-text">VCT Champions 2021</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase-sdk.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/music-player.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 — VCT教学</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-login { display: flex; }
+    .admin-panel { display: none; }
+    .admin-panel--active { display: flex; }
+    .admin-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .admin-empty { text-align: center; padding: 48px 24px; color: var(--text-dim); }
+    .admin-badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.72rem; font-weight: 600; }
+    .admin-badge--module { background: #F0F1F3; color: #4B5058; }
+    .admin-badge--topic { background: #1A1A1A; color: #fff; }
+    .admin-btn-row { display: flex; gap: 8px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 登录界面 ==================== -->
+<div class="admin-login" id="adminLogin">
+  <div class="admin-login__card">
+    <h1 class="admin-login__title">管理后台</h1>
+    <div class="admin-login__error" id="loginError">邮箱或密码错误</div>
+    <div class="admin-form__group">
+      <label class="admin-form__label">邮箱</label>
+      <input class="admin-form__input" type="email" id="loginEmail" placeholder="admin@example.com">
+    </div>
+    <div class="admin-form__group">
+      <label class="admin-form__label">密码</label>
+      <input class="admin-form__input" type="password" id="loginPassword" placeholder="请输入密码">
+    </div>
+    <button class="btn btn--primary" style="width:100%;justify-content:center;" id="loginSubmit">登录</button>
+    <p style="text-align:center;margin-top:16px;font-size:0.82rem;color:var(--text-dim);">首次使用请在 Supabase 创建管理员账号</p>
+  </div>
+</div>
+
+<!-- ==================== 无权限提示 ==================== -->
+<div class="admin-login" id="accessDenied" style="display:none;">
+  <div class="admin-login__card" style="text-align:center;">
+    <h1 class="admin-login__title">无访问权限</h1>
+    <p style="color:var(--text-secondary);margin-bottom:20px;">你的账号没有管理权限，请联系管理员</p>
+    <a href="index.html" class="btn btn--ghost">返回首页</a>
+  </div>
+</div>
+
+<!-- ==================== 管理面板 ==================== -->
+<div class="admin admin-panel" id="adminPanel">
+  <aside class="admin__sidebar">
+    <div class="admin__sidebar-title">管理菜单</div>
+    <button class="admin__nav-item admin__nav-item--active" data-panel="scenes">场景管理</button>
+    <button class="admin__nav-item" data-panel="users">用户管理</button>
+    <button class="admin__nav-item" data-panel="feedback">反馈管理</button>
+    <button class="admin__nav-item" id="adminLogout" style="color:var(--accent-red);margin-top:24px;">退出登录</button>
+  </aside>
+
+  <main class="admin__main">
+    <!-- 场景管理 -->
+    <div class="admin-panel-content" id="panel-scenes">
+      <div class="admin__header">
+        <h2 class="admin__title">场景管理</h2>
+        <p class="admin__subtitle">编辑15个教学场景的章节和内容</p>
+      </div>
+      <div id="sceneList"></div>
+      <div id="sceneEditor" style="display:none;"></div>
+    </div>
+
+    <!-- 用户管理 -->
+    <div class="admin-panel-content" id="panel-users" style="display:none;">
+      <div class="admin__header">
+        <h2 class="admin__title">用户管理</h2>
+        <p class="admin__subtitle">查看和管理注册用户</p>
+      </div>
+      <table class="admin-table" id="userTable">
+        <thead><tr><th>类型</th><th>账号</th><th>昵称</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody id="userTableBody"><tr><td colspan="5" class="admin-empty">需要接入 Supabase 查看用户数据</td></tr></tbody>
+      </table>
+    </div>
+
+    <!-- 反馈管理 -->
+    <div class="admin-panel-content" id="panel-feedback" style="display:none;">
+      <div class="admin__header">
+        <h2 class="admin__title">反馈管理</h2>
+        <p class="admin__subtitle">查看和处理访客提交的反馈</p>
+      </div>
+      <div id="feedbackList"><p class="admin-empty">需要接入 Supabase 查看反馈数据</p></div>
+    </div>
+  </main>
+</div>
+
+<script src="js/supabase-sdk.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

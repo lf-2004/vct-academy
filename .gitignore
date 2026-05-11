@@ -1,0 +1,11 @@
+supabase/
+setup.html
+setup-db.js
+node_modules/
+.claude/
+.superpowers/
+.DS_Store
+Thumbs.db
+*.log
+package.json
+package-lock.json
