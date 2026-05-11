@@ -157,6 +157,17 @@
         navigateHome();
       });
     }
+
+    // 章节折叠展开
+    document.addEventListener("click", function (e) {
+      var header = e.target.closest(".chapter__header");
+      if (header) {
+        var chapter = header.closest(".chapter");
+        if (chapter) {
+          chapter.classList.toggle("chapter--collapsed");
+        }
+      }
+    });
   }
 
   function navigateToScene(sceneId) {
@@ -228,9 +239,12 @@
         '</div>';
     } else {
       sceneContent.innerHTML = sections.map(function (section, i) {
-        return '<div class="chapter">' +
-          '<div class="chapter__index">Chapter ' + padNum(i + 1) + '</div>' +
-          '<h3 class="chapter__title">' + escHtml(section.title) + '</h3>' +
+        return '<div class="chapter chapter--collapsed">' +
+          '<div class="chapter__header" data-chapter-idx="' + i + '">' +
+            '<div class="chapter__index">Chapter ' + padNum(i + 1) + '</div>' +
+            '<h3 class="chapter__title">' + escHtml(section.title) + '</h3>' +
+            '<span class="chapter__toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+          '</div>' +
           '<div class="chapter__blocks">' +
             renderBlocks(section) +
           '</div>' +
@@ -460,10 +474,93 @@
 
   /* ==================== 启动 ==================== */
   // 等待 Supabase SDK + 数据准备就绪
+  /* ==================== 每日打卡 ==================== */
+  var CHECKIN_KEY = 'vct-checkin';
+  var MOTIVATIONS = [
+    { icon: '🔥', msg: '今天的努力，是明天爆头率的基石！' },
+    { icon: '💪', msg: '练枪一小时，排位不生气。加油特种兵！' },
+    { icon: '🎯', msg: '爆头线抬高一点，胜率就高一点。' },
+    { icon: '⚡', msg: '天赋决定上限，努力决定下限。冲！' },
+    { icon: '🏆', msg: '每一次急停练习，都离辐能更近一步。' },
+    { icon: '👑', msg: '高手不是天生的，是死斗里泡出来的。' },
+    { icon: '🚀', msg: '今天多练一张图的烟位，明天少丢一个回合。' },
+    { icon: '💎', msg: '坚持打卡的你已经超越了90%的玩家！' },
+    { icon: '🎮', msg: '打好每一局，享受每一枪。瓦罗兰特，启动！' },
+    { icon: '⭐', msg: '职业选手也是从青铜开始的，你也行。' }
+  ];
+
+  function getCheckinData() {
+    try {
+      var raw = localStorage.getItem(CHECKIN_KEY);
+      return raw ? JSON.parse(raw) : { streak: 0, lastDate: '', total: 0 };
+    } catch (e) { return { streak: 0, lastDate: '', total: 0 }; }
+  }
+
+  function saveCheckinData(data) {
+    localStorage.setItem(CHECKIN_KEY, JSON.stringify(data));
+  }
+
+  function getToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  function showCheckinDialog() {
+    var data = getCheckinData();
+    var today = getToday();
+    var isNewDay = data.lastDate !== today;
+
+    if (isNewDay) {
+      var yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      var yStr = yesterday.getFullYear() + '-' + (yesterday.getMonth() + 1) + '-' + yesterday.getDate();
+      if (data.lastDate === yStr) {
+        data.streak += 1;
+      } else {
+        data.streak = 1;
+      }
+      data.lastDate = today;
+      data.total += 1;
+      saveCheckinData(data);
+    }
+
+    var msg = MOTIVATIONS[Math.floor(Math.random() * MOTIVATIONS.length)];
+
+    var overlay = document.createElement('div');
+    overlay.className = 'checkin-overlay';
+    overlay.innerHTML =
+      '<div class="checkin-dialog">' +
+        '<div class="checkin-dialog__icon">' + msg.icon + '</div>' +
+        '<div class="checkin-dialog__title">' + (isNewDay ? '打卡成功！' : '今天已经打过卡啦') + '</div>' +
+        '<div class="checkin-dialog__msg">' + msg.msg + '</div>' +
+        '<div class="checkin-dialog__streak">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z" fill="currentColor"/></svg>' +
+          '连续打卡 <strong>' + data.streak + '</strong> 天 · 累计 <strong>' + data.total + '</strong> 天' +
+        '</div>' +
+        '<button class="checkin-dialog__close">加油！</button>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay || e.target.classList.contains('checkin-dialog__close')) {
+        overlay.remove();
+      }
+    });
+  }
+
+  function setupCheckin() {
+    var btn = document.getElementById('checkinBtn');
+    if (btn) {
+      btn.addEventListener('click', showCheckinDialog);
+    }
+  }
+
   function boot() {
     console.log('[App] boot() VCTData=' + (typeof window.VCTData) + ' MODULES=' + (window.VCTData ? window.VCTData.MODULES ? window.VCTData.MODULES.length : 'N/A' : 'N/A'));
     // 先渲染页面（不依赖 Supabase）
     init();
+    setupCheckin();
     // 后台异步加载 Supabase（不影响页面展示）
     if (window.VCTSupabase) {
       window.VCTSupabase.loadSDK(function () {

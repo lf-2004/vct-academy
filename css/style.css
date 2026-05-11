@@ -272,7 +272,7 @@ ul, ol {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -327,7 +327,7 @@ ul, ol {
 }
 .search-bar__input:focus {
   border-color: var(--border-dark);
-  background: #fff;
+  background: var(--bg-primary);
   box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
 }
 
@@ -346,7 +346,7 @@ ul, ol {
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -390,23 +390,10 @@ ul, ol {
 /* ==================== Hero ==================== */
 .hero {
   position: relative;
-  padding: 80px 0 64px;
+  padding: 120px 0 80px;
   text-align: center;
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-light);
-  overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -200px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0,0,0,0.015) 0%, transparent 70%);
-  pointer-events: none;
 }
 
 .hero__badge {
@@ -419,7 +406,7 @@ ul, ol {
   font-size: 0.8rem;
   color: var(--text-secondary);
   margin-bottom: 24px;
-  background: #fff;
+  background: var(--bg-primary);
   letter-spacing: 0.5px;
 }
 .hero__badge-dot {
@@ -439,6 +426,7 @@ ul, ol {
 }
 .hero__title strong {
   font-weight: 600;
+  color: var(--accent-red);
 }
 
 .hero__desc {
@@ -514,6 +502,7 @@ ul, ol {
   font-size: 0.95rem;
 }
 
+
 .btn--sm {
   padding: 6px 14px;
   font-size: 0.8rem;
@@ -575,7 +564,7 @@ ul, ol {
   display: flex;
   flex-direction: column;
   padding: 28px;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition: all var(--transition);
@@ -673,10 +662,24 @@ ul, ol {
 /* ==================== Chapter Block ==================== */
 .chapter {
   margin-bottom: 40px;
-  padding: 32px;
-  background: #fff;
+  padding: 0;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.chapter__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+.chapter__header:hover {
+  background: rgba(0,0,0,0.015);
 }
 
 .chapter__index {
@@ -685,22 +688,39 @@ ul, ol {
   font-weight: 600;
   color: var(--text-dim);
   letter-spacing: 1px;
-  margin-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .chapter__title {
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.3px;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-light);
+  flex: 1;
+}
+
+.chapter__toggle {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  transition: transform 0.25s ease;
+  display: flex;
+  align-items: center;
+}
+
+.chapter--collapsed .chapter__blocks {
+  display: none;
+}
+.chapter--collapsed .chapter__toggle {
+  transform: rotate(-90deg);
+}
+.chapter--collapsed .chapter__header {
+  border-bottom: none;
 }
 
 .chapter__blocks {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  padding: 0 32px 32px;
 }
 
 /* ==================== Content Blocks ==================== */
@@ -797,7 +817,7 @@ ul, ol {
   color: var(--text-primary);
 }
 .admin__nav-item--active {
-  background: #fff;
+  background: var(--bg-primary);
   color: var(--text-primary);
   border: 1px solid var(--border);
   font-weight: 500;
@@ -861,7 +881,7 @@ ul, ol {
 
 /* Admin Form */
 .admin-form {
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 24px;
@@ -894,7 +914,7 @@ ul, ol {
 .admin-form__input:focus,
 .admin-form__textarea:focus {
   border-color: var(--border-dark);
-  background: #fff;
+  background: var(--bg-primary);
   box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
 }
 
@@ -921,7 +941,7 @@ ul, ol {
 .admin-login__card {
   width: 380px;
   padding: 40px;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
@@ -1013,7 +1033,7 @@ ul, ol {
 }
 
 .feedback__form-wrap {
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 28px;
@@ -1110,7 +1130,7 @@ ul, ol {
 }
 
 .auth-modal {
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 36px;
@@ -1214,7 +1234,7 @@ ul, ol {
 }
 .auth-form__field input:focus {
   border-color: var(--border-dark);
-  background: #fff;
+  background: var(--bg-primary);
 }
 
 .auth-modal__submit {
@@ -1259,6 +1279,10 @@ ul, ol {
   pointer-events: none;
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @keyframes toastIn {
   from { opacity: 0; transform: translateX(-50%) translateY(8px); }
   to { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -1266,6 +1290,84 @@ ul, ol {
 @keyframes toastOut {
   from { opacity: 1; }
   to { opacity: 0; }
+}
+
+/* ==================== 打卡弹窗 ==================== */
+.checkin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+.checkin-dialog {
+  background: #151d28;
+  border: 1px solid rgba(255,70,85,0.3);
+  border-radius: 12px;
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,70,85,0.08);
+  animation: checkinPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes checkinPop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.checkin-dialog__icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  animation: checkinBounce 0.6s ease infinite alternate;
+}
+@keyframes checkinBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+.checkin-dialog__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.checkin-dialog__msg {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  min-height: 48px;
+}
+.checkin-dialog__streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255,70,85,0.1);
+  border: 1px solid rgba(255,70,85,0.2);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: var(--accent-red);
+  margin-bottom: 20px;
+}
+.checkin-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 32px;
+  background: var(--accent-red);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.checkin-dialog__close:hover {
+  background: #e0404f;
 }
 
 /* ==================== Loading Spinner ==================== */
@@ -1315,7 +1417,7 @@ ul, ol {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
   display: flex;
@@ -1353,7 +1455,7 @@ ul, ol {
   bottom: 60px;
   right: 0;
   width: 260px;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -1373,7 +1475,7 @@ ul, ol {
 .music-player__skin-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0.85;
 }
 
@@ -1539,7 +1641,8 @@ ul, ol {
   .scene-card__title { font-size: 1rem; }
   .scene-detail { padding: 24px 0 48px; }
   .scene-detail__title { font-size: 1.3rem; }
-  .chapter { padding: 20px; }
+  .chapter__header { padding: 20px; }
+  .chapter__blocks { padding: 0 20px 20px; }
   .chapter__title { font-size: 1rem; }
   .header { padding: 0 12px; }
   .music-player__toggle { width: 40px; height: 40px; }
@@ -1576,7 +1679,7 @@ ul, ol {
   transform: translate(-50%, -50%);
   width: 400px;
   max-width: 90vw;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 32px;
@@ -1752,7 +1855,7 @@ ul, ol {
   right: 0;
   margin-top: 8px;
   min-width: 180px;
-  background: #fff;
+  background: var(--bg-primary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
